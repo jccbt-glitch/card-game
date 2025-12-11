@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting to Know You Better</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #333333;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative; /* For footer positioning */
+        }
+
+        /* --- Screens --- */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding-bottom: 40px; /* Space for disclaimer */
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        .level-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 20px;
+            position: absolute;
+            top: 30px;
+        }
+
+        #question-display {
+            font-size: 1.8rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 20px 0 60px 0;
+            min-height: 150px; /* Prevents jumping */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            background: transparent;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            padding: 15px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 50px; /* Pill shape */
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            border-color: #444;
+            color: #888;
+            font-size: 0.8rem;
+            padding: 12px 20px;
+            width: auto;
+            margin-top: 20px;
+        }
+
+        .btn-secondary:hover {
+            background: #222;
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* --- Disclaimer Footer --- */
+        .disclaimer {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.55rem;
+            color: #444;
+            padding: 0 20px;
+            line-height: 1.2;
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 400px) {
+            h1 { font-size: 1.5rem; }
+            #question-display { font-size: 1.4rem; }
+            .btn { padding: 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="home-screen" class="screen active">
+        <h1>Getting to Know<br>You Better</h1>
+        <button class="btn" onclick="startGame(1)">Level 1: First Impressions</button>
+        <button class="btn" onclick="startGame(2)">Level 2: Digging Deeper</button>
+        <button class="btn" onclick="startGame(3)">Level 3: The Takeaway</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="level-indicator" class="level-title">Level 1</div>
+        
+        <div id="question-container">
+            <div id="question-display" class="fade-in">Press below to start</div>
+        </div>
+
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Next Question</button>
+        <button class="btn btn-secondary" onclick="goHome()">Back to Levels</button>
+    </div>
+
+    <div class="disclaimer">
+        Disclaimer: This is a personal educational project for learning coding purposes only. It is not intended for commercial use or sale. This game is inspired by similar conversation card games but is not affiliated with any specific brand or trademark.
+    </div>
+
+    <script>
+        // --- DATA ---
+        const level1 = [
+            "What was your very first thought when you saw me?",
+            "Do I look like a morning person or a night owl?",
+            "What kind of music does it look like I listen to?",
+            "Do I seem more like a cat person or a dog person?",
+            "What do you think is my go-to drink order?",
+            "Do I look like I was popular in high school?",
+            "What kind of job do I look like I have?",
+            "Do I look like I’m always on time or always late?",
+            "Do I look like someone who follows the rules or breaks them?",
+            "What reality TV show do I look like I would binge-watch?",
+            "Do I seem like I’m good at keeping secrets?",
+            "What specific compliment do I look like I hear the most?",
+            "Do I look like I can cook, or do I burn toast?",
+            "What city or country do I look like I belong in?",
+            "Do I seem like an introvert, extrovert, or ambivert?",
+            "If I were a character in a movie, what role would I play?",
+            "Do I look high-maintenance or low-maintenance?",
+            "What do you think is my favorite season?",
+            "Do I look like I played sports growing up?",
+            "Do I seem like a spender or a saver?",
+            "What instrument do I look like I could play?",
+            "Do I look like I have a messy room or a clean room?",
+            "Do I look like I would survive a zombie apocalypse?",
+            "What’s the first adjective that comes to your mind when you look at me?",
+            "Do I look like I send food back at restaurants?",
+            "Do I seem like a texter or a caller?",
+            "On a scale of 1-10, how clean do you think my car is and why?",
+            "Do I look like the type to hold a grudge or forgive easily?",
+            "What is one thing about me that looks 'intimidating'?",
+            "Do I look like I believe in ghosts?",
+            "Do I seem like a coffee snob?",
+            "What hobby do I look like I’m secretly obsessed with?",
+            "Do I look like I have a lot of siblings or am I an only child?",
+            "Do I look like I prefer the beach or the mountains?",
+            "Do I seem like I cry during sad movies?",
+            "What is one assumption you made about me that you are unsure is true?",
+            "Do I look like I’m good at math?",
+            "Do I seem like the 'Mom/Dad' of my friend group?",
+            "Do I look like I have a strict skincare routine?",
+            "Do I look like I enjoy partying or staying in with a book?",
+            "Do I seem like I’m easy to offend?",
+            "What color represents my 'vibe'?",
+            "Do I look like I prefer sweet or savory food?",
+            "Do I look like I check my horoscope daily?",
+            "Do I seem like I’m good at giving advice?",
+            "Do I look like I have a sweet tooth?",
+            "Do I seem like I get road rage?",
+            "What shoe brand do I look like I wear the most?",
+            "Do I look like I’m addicted to social media?",
+            "On a scale of 1-10, how approachable do I look?"
+        ];
+
+        const level2 = [
+            "What is the last thing that made you cry?",
+            "What is a defining moment from your childhood?",
+            "What is your biggest fear right now?",
+            "What is the most pain (physical or emotional) you’ve ever been in?",
+            "What is a dream you’ve let go of?",
+            "Who is the one person you can talk to about anything?",
+            "What is your biggest regret?",
+            "What is the kindest thing a stranger has ever done for you?",
+            "When do you feel most like yourself?",
+            "What is a harsh truth about yourself that you ignore?",
+            "What is your favorite memory of your parents?",
+            "What keeps you up at night?",
+            "What is a dealbreaker for you in a friendship?",
+            "What is the most embarrassed you have ever been?",
+            "If you could apologize to one person from your past, who would it be?",
+            "What is a misconception people often have about you?",
+            "What is something you are currently struggling with?",
+            "What are you most proud of in your life so far?",
+            "What does 'success' look like to you?",
+            "What is a song that describes your life right now?",
+            "What is the hardest goodbye you’ve ever had to say?",
+            "What makes you feel loved?",
+            "If you could change one thing about your personality, what would it be?",
+            "What is a habit you want to break?",
+            "When was the last time you felt truly proud of yourself?",
+            "What is something you’ve never told your parents?",
+            "Ideally, how do you want to be remembered?",
+            "What is the bravest thing you have ever done?",
+            "What is something trivial that annoys you more than it should?",
+            "Have you ever had your heart broken?",
+            "What is the best advice you’ve ever received?",
+            "Ideally, where do you see yourself in 5 years?",
+            "What is something you used to believe that you no longer do?",
+            "Who has influenced you the most in your life?",
+            "What is a risk you are glad you took?",
+            "What is a risk you wish you had taken?",
+            "How do you handle anger?",
+            "What is something you find difficult to forgive?",
+            "What brings you the most peace?",
+            "If you could relive one day of your life, which day would it be?",
+            "What is a lie you tell yourself?",
+            "What is the most romantic thing someone has done for you?",
+            "What is a skill you wish you had?",
+            "How has your priority list changed over the last few years?",
+            "What are you currently taking for granted?",
+            "If you knew you couldn't fail, what would you do?",
+            "What is the best compliment you’ve ever received?",
+            "What makes you feel insecure?",
+            "What is something weird that makes you happy?",
+            "If you died tomorrow, what would you want people to know?"
+        ];
+
+        const level3 = [
+            "What is one thing you learned about me during this game?",
+            "What about me surprised you the most?",
+            "Based on this conversation, what do you think is my biggest strength?",
+            "What is one thing you think we have in common?",
+            "What is one thing you think we definitely *don’t* have in common?",
+            "How would you describe me to a stranger now?",
+            "What advice would you give me based on what you know now?",
+            "What question were you afraid to answer?",
+            "What question did you want to ask me but didn't?",
+            "Do you think I was honest with my answers?",
+            "What part of my personality shines through the most?",
+            "What do you think I need to hear right now?",
+            "If we were in a crisis, what role would I play?",
+            "What is one word you would use to describe our conversation?",
+            "Do you think we would make good travel companions? Why?",
+            "What do you think I struggle with the most?",
+            "What do you think I value the most?",
+            "If you could give me a superpower, what would it be?",
+            "What does my future look like to you?",
+            "When did you feel most connected to me during this game?",
+            "What is something I said that stuck with you?",
+            "How has your impression of me changed from Level 1?",
+            "What challenge do you think I should take on?",
+            "What do you think is my 'superpower' in real life?",
+            "Do you think I am happy?",
+            "What song would you dedicate to me?",
+            "If we started a business together, what would it be?",
+            "What do you think is holding me back?",
+            "What is a compliment you hesitated to give me?",
+            "When should we hang out next?",
+            "What activity should we do together?",
+            "What book or movie do you think I need to read/watch?",
+            "How do you think I handle stress?",
+            "What do you think I look for in a friend/partner?",
+            "If you could clear up a misunderstanding between us, what would it be?",
+            "What do you admire about me?",
+            "What makes me unique compared to other people you know?",
+            "Do you think I am an emotional or logical thinker?",
+            "What is one thing I should do more of?",
+            "What is one thing I should do less of?",
+            "If you could write a bio for me, what would the first line be?",
+            "Do you think I am hard on myself?",
+            "What energy do I bring to the room?",
+            "How confident do you think I am?",
+            "What do you think makes me laugh?",
+            "If you could buy me a gift right now, what would it be?",
+            "What is a secret you think I’m keeping?",
+            "Based on today, what is my best feature (personality or physical)?",
+            "Are we closer now than we were an hour ago?",
+            "What is the most important thing for me to remember tomorrow?"
+        ];
+
+        // --- STATE ---
+        let currentLevel = [];
+        let currentLevelIndex = 0;
+
+        // --- DOM ELEMENTS ---
+        const homeScreen = document.getElementById('home-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const questionDisplay = document.getElementById('question-display');
+        const levelIndicator = document.getElementById('level-indicator');
+
+        // --- FUNCTIONS ---
+
+        function startGame(level) {
+            currentLevelIndex = level;
+            
+            // Set the correct array
+            if (level === 1) currentLevel = level1;
+            else if (level === 2) currentLevel = level2;
+            else if (level === 3) currentLevel = level3;
+
+            // Update UI Title
+            const titles = ["", "First Impressions", "Digging Deeper", "The Takeaway"];
+            levelIndicator.textContent = `Level ${level}: ${titles[level]}`;
+
+            // Reset text
+            questionDisplay.textContent = "Tap below to reveal card";
+            questionDisplay.classList.remove('fade-in');
+
+            // Switch Screens
+            homeScreen.classList.remove('active');
+            setTimeout(() => {
+                gameScreen.classList.add('active');
+            }, 300); // Wait for transition
+        }
+
+        function goHome() {
+            gameScreen.classList.remove('active');
+            setTimeout(() => {
+                homeScreen.classList.add('active');
+            }, 300);
+        }
+
+        function nextQuestion() {
+            // Remove animation class to reset it
+            questionDisplay.classList.remove('fade-in');
+            
+            // Trigger reflow (magic trick to restart CSS animation)
+            void questionDisplay.offsetWidth;
+
+            // Pick random question
+            const randomIndex = Math.floor(Math.random() * currentLevel.length);
+            const question = currentLevel[randomIndex];
+
+            questionDisplay.textContent = question;
+            questionDisplay.classList.add('fade-in');
+        }
+    </script>
+</body>
+</html>
