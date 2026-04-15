@@ -30,7 +30,7 @@
             text-align: center;
             padding: 20px;
             overflow: hidden;
-            position: relative; /* For footer positioning */
+            position: relative;
         }
 
         /* --- Screens --- */
@@ -44,7 +44,7 @@
             height: 100%;
             opacity: 0;
             transition: opacity 0.5s ease;
-            padding-bottom: 40px; /* Space for disclaimer */
+            padding-bottom: 40px;
         }
 
         .screen.active {
@@ -76,7 +76,7 @@
             font-weight: 500;
             line-height: 1.4;
             margin: 20px 0 60px 0;
-            min-height: 150px; /* Prevents jumping */
+            min-height: 150px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -92,7 +92,7 @@
             cursor: pointer;
             width: 100%;
             margin-bottom: 15px;
-            border-radius: 50px; /* Pill shape */
+            border-radius: 50px;
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -106,6 +106,12 @@
 
         .btn:active {
             transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            border-color: #444;
+            color: #444;
+            cursor: not-allowed;
         }
 
         .btn-secondary {
@@ -146,7 +152,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Mobile Adjustments */
         @media (max-width: 400px) {
             h1 { font-size: 1.5rem; }
             #question-display { font-size: 1.4rem; }
@@ -180,7 +185,9 @@
 
     <script>
         // --- DATA ---
-        const level1 = [
+        
+        // LEVEL 1: 80 Questions
+        const level1Master = [
             "What was your very first thought when you saw me?",
             "Do I look like a morning person or a night owl?",
             "What kind of music does it look like I listen to?",
@@ -230,10 +237,41 @@
             "Do I seem like I get road rage?",
             "What shoe brand do I look like I wear the most?",
             "Do I look like I’m addicted to social media?",
-            "On a scale of 1-10, how approachable do I look?"
+            "On a scale of 1-10, how approachable do I look?",
+            "Do I look like I have a green thumb or do I kill every plant I touch?",
+            "Do I seem like I was a teacher's pet in school?",
+            "What section of the grocery store do I look like I visit first?",
+            "Do I look like I know how to change a flat tire?",
+            "Do I seem like I have a loud laugh or a quiet chuckle?",
+            "What fast food chain do I look like I secretly love?",
+            "Do I look like I sleep with one pillow or five?",
+            "Do I seem like I’m always cold or always hot?",
+            "What high school clique do I look like I belonged to?",
+            "Do I look like I’m good at directions or do I use GPS for everything?",
+            "Do I look like I have 1,000 unread emails or Inbox Zero?",
+            "Do I look like I’m a good dancer?",
+            "Do I seem like a 'hotel person' or a 'camping person'?",
+            "What genre of movie do I look like I hate?",
+            "Do I look like I make my bed every morning?",
+            "Do I seem like I hold the elevator for people running towards it?",
+            "What color do I look like I would never wear?",
+            "Do I look like I have a hidden tattoo?",
+            "Do I seem like a 'planner' or a 'go with the flow' person?",
+            "Do I look like I prefer tea or coffee?",
+            "Do I seem like I’m good with kids?",
+            "Do I look like I read the instructions or just wing it?",
+            "What smartphone app do I look like I use the most?",
+            "Do I seem like I’m competitive during game nights?",
+            "Do I look like I would return a shopping cart to the bay?",
+            "Do I seem like I sing in the shower?",
+            "Do I look like I enjoy spicy food?",
+            "Do I seem like I’m afraid of spiders?",
+            "Do I look like I’ve ever been in a fistfight?",
+            "On a scale of 1-10, how organized do I look?"
         ];
 
-        const level2 = [
+        // LEVEL 2: 80 Questions
+        const level2Master = [
             "What is the last thing that made you cry?",
             "What is a defining moment from your childhood?",
             "What is your biggest fear right now?",
@@ -283,10 +321,41 @@
             "What is the best compliment you’ve ever received?",
             "What makes you feel insecure?",
             "What is something weird that makes you happy?",
-            "If you died tomorrow, what would you want people to know?"
+            "If you died tomorrow, what would you want people to know?",
+            "What is a rule you have for yourself that you never break?",
+            "When was the last time you felt truly understood?",
+            "What is something you’ve given up on that you’re actually happy about?",
+            "Who in your life do you wish you saw more often?",
+            "What is a small act of kindness you’ve never forgotten?",
+            "If you could write a letter to your younger self, what would the topic be?",
+            "What is a behavior in others that makes you immediately lose respect for them?",
+            "What is something you are currently waiting for?",
+            "When do you feel the most lonely?",
+            "What is a 'first' you wish you could experience again?",
+            "What is the most difficult conversation you’ve ever had?",
+            "What is something you think is worth suffering for?",
+            "If you could see a meter above people’s heads, what would you want it to measure?",
+            "What is the biggest risk you want to take but haven't yet?",
+            "How do you know when you are in love (platonic or romantic)?",
+            "What is a memory that feels like a dream now?",
+            "What is something you feel you are destined to do?",
+            "What was the best year of your life so far, and why?",
+            "What is something you wish you were less sensitive about?",
+            "If you could trade lives with one person for a day, who would it be?",
+            "What is a trait you have that you hope your children get?",
+            "What is a trait you have that you hope your children *don't* get?",
+            "What is the most expensive thing you’ve ever broken (literally or metaphorically)?",
+            "Who do you compare yourself to the most?",
+            "What is something you need to forgive yourself for?",
+            "If you could master one skill instantly, what would it be?",
+            "What is the most important lesson a past relationship taught you?",
+            "What makes you lose track of time?",
+            "How do you comfort yourself when you are sad?",
+            "What is one thing you would change about the way you were raised?"
         ];
 
-        const level3 = [
+        // LEVEL 3: 50 Questions
+        const level3Master = [
             "What is one thing you learned about me during this game?",
             "What about me surprised you the most?",
             "Based on this conversation, what do you think is my biggest strength?",
@@ -340,24 +409,23 @@
         ];
 
         // --- STATE ---
-        let currentLevel = [];
-        let currentLevelIndex = 0;
-
+        let currentDeck = []; 
+        
         // --- DOM ELEMENTS ---
         const homeScreen = document.getElementById('home-screen');
         const gameScreen = document.getElementById('game-screen');
         const questionDisplay = document.getElementById('question-display');
         const levelIndicator = document.getElementById('level-indicator');
+        const nextBtn = document.getElementById('next-btn');
 
         // --- FUNCTIONS ---
 
         function startGame(level) {
-            currentLevelIndex = level;
             
-            // Set the correct array
-            if (level === 1) currentLevel = level1;
-            else if (level === 2) currentLevel = level2;
-            else if (level === 3) currentLevel = level3;
+            // 1. COPY the questions to a new temporary "Deck"
+            if (level === 1) currentDeck = [...level1Master];
+            else if (level === 2) currentDeck = [...level2Master];
+            else if (level === 3) currentDeck = [...level3Master];
 
             // Update UI Title
             const titles = ["", "First Impressions", "Digging Deeper", "The Takeaway"];
@@ -366,12 +434,16 @@
             // Reset text
             questionDisplay.textContent = "Tap below to reveal card";
             questionDisplay.classList.remove('fade-in');
+            
+            // Reset Button
+            nextBtn.textContent = "Next Question";
+            nextBtn.disabled = false;
 
             // Switch Screens
             homeScreen.classList.remove('active');
             setTimeout(() => {
                 gameScreen.classList.add('active');
-            }, 300); // Wait for transition
+            }, 300); 
         }
 
         function goHome() {
@@ -382,15 +454,29 @@
         }
 
         function nextQuestion() {
+            // Check if deck is empty
+            if (currentDeck.length === 0) {
+                questionDisplay.textContent = "You've finished this level!";
+                questionDisplay.classList.add('fade-in');
+                nextBtn.textContent = "Level Complete";
+                nextBtn.disabled = true;
+                return;
+            }
+
             // Remove animation class to reset it
             questionDisplay.classList.remove('fade-in');
             
             // Trigger reflow (magic trick to restart CSS animation)
             void questionDisplay.offsetWidth;
 
-            // Pick random question
-            const randomIndex = Math.floor(Math.random() * currentLevel.length);
-            const question = currentLevel[randomIndex];
+            // Pick random index from remaining questions
+            const randomIndex = Math.floor(Math.random() * currentDeck.length);
+            
+            // Get the question
+            const question = currentDeck[randomIndex];
+            
+            // REMOVE that question from the deck so it doesn't repeat
+            currentDeck.splice(randomIndex, 1);
 
             questionDisplay.textContent = question;
             questionDisplay.classList.add('fade-in');
